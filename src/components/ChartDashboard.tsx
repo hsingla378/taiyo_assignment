@@ -1,5 +1,5 @@
 import React from "react";
-import { useQuery } from "react-query";
+import { useQuery } from "@tanstack/react-query";
 import { Line } from "react-chartjs-2";
 import { fetchHistoricalData } from "../utils/api";
 import {
@@ -25,12 +25,12 @@ ChartJS.register(
 );
 
 const ChartDashboard: React.FC = () => {
-  const { data, isLoading, error } = useQuery<HistoricalData>(
-    "historicalData",
-    fetchHistoricalData
-  );
+  const { data, isPending, error } = useQuery<HistoricalData>({
+    queryKey: ["historicalData"],
+    queryFn: fetchHistoricalData,
+  });
 
-  if (isLoading) {
+  if (isPending) {
     return <div>Loading...</div>;
   }
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useQuery } from "react-query";
+import { useQuery } from "@tanstack/react-query";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L, { Icon, LeafletEvent } from "leaflet";
@@ -31,12 +31,12 @@ const MapDashboard: React.FC = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const { data, isLoading, error } = useQuery<CountryData[]>(
-    "countryData",
-    fetchCountryData
-  );
+  const { data, isPending, error } = useQuery<CountryData[]>({
+    queryKey: ["countryData"],
+    queryFn: fetchCountryData,
+  });
 
-  if (isLoading) {
+  if (isPending) {
     return <div>Loading...</div>;
   }
 
